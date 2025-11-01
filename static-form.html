@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>No‑JS CRUD Demo — Accessible HTML Only</title>
+  <meta name="description" content="A fully accessible CRUD UI built with only HTML, no JavaScript. Uses standard HTTP forms and progressive enhancement." />
+  <style>
+    /* Minimal, high‑contrast styles. Keep readability first. */
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #4b5563;  /* gray‑600 */
+      --primary: #0a66c2; /* accessible blue */
+      --danger: #b91c1c; /* red‑700 */
+      --border: #d1d5db; /* gray‑300 */
+      --focus: #111111;
+    }
+    html { line-height: 1.5; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", sans-serif; background: var(--bg); color: var(--text); }
+    a { color: var(--primary); }
+    a:focus, button:focus, input:focus, select:focus, textarea:focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    header, main, footer { max-width: 960px; margin: 0 auto; padding: 1rem; }
+    .skip-link { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    .skip-link:focus { position: static; width: auto; height: auto; padding: .5rem; background: #fffbcc; }
+    .stack { display: grid; gap: 1rem; }
+    .card { border: 1px solid var(--border); border-radius: .5rem; padding: 1rem; background: #fff; }
+    .row { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+    .row > * { flex: 1 1 12rem; }
+    .btn { display: inline-block; border: 1px solid var(--border); background: #f9fafb; padding: .5rem .75rem; border-radius: .375rem; cursor: pointer; }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn.link { background: transparent; border: none; color: var(--primary); padding: 0; }
+    label { font-weight: 600; }
+    input, select, textarea { width: 100%; padding: .5rem; border: 1px solid var(--border); border-radius: .375rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid var(--border); padding: .5rem; vertical-align: top; }
+    th { background: #f3f4f6; text-align: left; }
+    caption { text-align: left; padding: .5rem 0; font-weight: 700; }
+    .muted { color: var(--muted); font-size: .95rem; }
+    .danger-text { color: var(--danger); }
+    .flash { padding: .75rem; border: 1px solid var(--border); border-radius: .5rem; background: #ecfeff; }
+    details summary { cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <!--
+    ABOUT THIS DEMO
+    - No JavaScript. Pure HTML patterns for CRUD.
+    - Works with standard server routes (examples shown below). Replace action URLs with your backend endpoints.
+    - Add CSRF tokens as needed via <input type="hidden" name="_csrf" value="…">.
+
+    RECOMMENDED ROUTES (typical REST‑ish):
+      GET    /items                -> list items (R)
+      GET    /items/new            -> new form (C)
+      POST   /items                -> create (C)
+      GET    /items/{id}           -> show one (R)
+      GET    /items/{id}/edit      -> edit form (U)
+      POST   /items/{id}?_method=PUT   -> update (U)
+      POST   /items/{id}?_method=DELETE-> delete (D)
+
+    This single page shows how to structure forms and links so it remains usable without JS.
+    You can render it server‑side and progressively enhance with JS later if desired.
+  -->
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header role="banner" class="stack">
+    <h1>No‑JS CRUD Demo</h1>
+    <p class="muted">Accessible, progressively enhanced HTML. Uses semantic landmarks, labels, and keyboard‑friendly patterns. No JavaScript required.</p>
+
+    <!-- Search (GET) is read‑only and cache‑friendly -->
+    <form action="/items" method="get" role="search" aria-label="Search items" class="card">
+      <div class="row">
+        <div>
+          <label for="q">Search</label>
+          <input id="q" name="q" type="search" placeholder="Find items by name…" />
+        </div>
+        <div style="flex:0 0 auto; align-self:end;">
+          <button class="btn" type="submit">Search</button>
+        </div>
+      </div>
+    </form>
+  </header>
+
+  <main id="main" role="main" class="stack" aria-describedby="page-help">
+    <p id="page-help" class="muted">Tip: Use <kbd>Tab</kbd> to navigate controls. All actions are available via keyboard with proper focus styles.</p>
+
+    <!-- Live region for server messages (render conditionally). Screen readers announce changes. -->
+    <div class="flash" role="status" aria-live="polite">
+      Example: “Item <strong>Notebook</strong> created successfully.”
+    </div>
+
+    <!-- CREATE -->
+    <section class="card" aria-labelledby="create-heading">
+      <h2 id="create-heading">Create a new item</h2>
+      <form action="/items" method="post" novalidate>
+        <!-- Example CSRF placeholder -->
+        <!-- <input type="hidden" name="_csrf" value="{{token}}" /> -->
+        <div class="row">
+          <div>
+            <label for="name">Name <span aria-hidden="true">*</span></label>
+            <input id="name" name="name" required aria-describedby="name-help" />
+            <div id="name-help" class="muted">Example: “Notebook”</div>
+          </div>
+          <div>
+            <label for="qty">Quantity <span aria-hidden="true">*</span></label>
+            <input id="qty" name="quantity" type="number" inputmode="numeric" min="0" step="1" required aria-describedby="qty-help" />
+            <div id="qty-help" class="muted">Whole numbers only.</div>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="desc">Description</label>
+            <textarea id="desc" name="description" rows="3"></textarea>
+          </div>
+        </div>
+        <button class="btn primary" type="submit">Create item</button>
+      </form>
+    </section>
+
+    <!-- READ (LIST) -->
+    <section class="card" aria-labelledby="list-heading">
+      <h2 id="list-heading">Items</h2>
+      <div class="muted" id="results-summary">Showing 1–3 of 3 results</div>
+      <div class="row" style="justify-content: space-between; align-items: center;">
+        <div class="muted">Sort: <a href="/items?sort=name">Name</a> · <a href="/items?sort=created">Created</a></div>
+        <nav aria-label="Pagination">
+          <a class="btn" href="/items?page=1">« First</a>
+          <a class="btn" href="/items?page=1">‹ Prev</a>
+          <span class="muted" aria-current="page">Page 2 of 5</span>
+          <a class="btn" href="/items?page=3">Next ›</a>
+          <a class="btn" href="/items?page=5">Last »</a>
+        </nav>
+      </div>
+
+      <table role="table">
+        <caption>Inventory</caption>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Description</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Example row 1 -->
+          <tr>
+            <td><a href="/items/1">Notebook</a></td>
+            <td>12</td>
+            <td>Hardcover, dotted pages.</td>
+            <td>
+              <details>
+                <summary>Edit</summary>
+                <form action="/items/1?_method=PUT" method="post" class="stack" aria-label="Edit Notebook">
+                  <div class="row">
+                    <div>
+                      <label for="name-1">Name</label>
+                      <input id="name-1" name="name" value="Notebook" />
+                    </div>
+                    <div>
+                      <label for="qty-1">Quantity</label>
+                      <input id="qty-1" name="quantity" type="number" min="0" step="1" value="12" />
+                    </div>
+                  </div>
+                  <div>
+                    <label for="desc-1">Description</label>
+                    <textarea id="desc-1" name="description" rows="2">Hardcover, dotted pages.</textarea>
+                  </div>
+                  <button class="btn primary" type="submit">Save changes</button>
+                </form>
+              </details>
+              <form action="/items/1?_method=DELETE" method="post" style="margin-top:.5rem" aria-label="Delete Notebook">
+                <button class="btn danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+
+          <!-- Example row 2 -->
+          <tr>
+            <td><a href="/items/2">Pencil</a></td>
+            <td>100</td>
+            <td>HB #2 graphite.</td>
+            <td>
+              <details>
+                <summary>Edit</summary>
+                <form action="/items/2?_method=PUT" method="post" class="stack" aria-label="Edit Pencil">
+                  <div class="row">
+                    <div>
+                      <label for="name-2">Name</label>
+                      <input id="name-2" name="name" value="Pencil" />
+                    </div>
+                    <div>
+                      <label for="qty-2">Quantity</label>
+                      <input id="qty-2" name="quantity" type="number" min="0" step="1" value="100" />
+                    </div>
+                  </div>
+                  <div>
+                    <label for="desc-2">Description</label>
+                    <textarea id="desc-2" name="description" rows="2">HB #2 graphite.</textarea>
+                  </div>
+                  <button class="btn primary" type="submit">Save changes</button>
+                </form>
+              </details>
+              <form action="/items/2?_method=DELETE" method="post" style="margin-top:.5rem" aria-label="Delete Pencil">
+                <button class="btn danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+
+          <!-- Example row 3 -->
+          <tr>
+            <td><a href="/items/3">Eraser</a></td>
+            <td>50</td>
+            <td>Vinyl block erasers.</td>
+            <td>
+              <details>
+                <summary>Edit</summary>
+                <form action="/items/3?_method=PUT" method="post" class="stack" aria-label="Edit Eraser">
+                  <div class="row">
+                    <div>
+                      <label for="name-3">Name</label>
+                      <input id="name-3" name="name" value="Eraser" />
+                    </div>
+                    <div>
+                      <label for="qty-3">Quantity</label>
+                      <input id="qty-3" name="quantity" type="number" min="0" step="1" value="50" />
+                    </div>
+                  </div>
+                  <div>
+                    <label for="desc-3">Description</label>
+                    <textarea id="desc-3" name="description" rows="2">Vinyl block erasers.</textarea>
+                  </div>
+                  <button class="btn primary" type="submit">Save changes</button>
+                </form>
+              </details>
+              <form action="/items/3?_method=DELETE" method="post" style="margin-top:.5rem" aria-label="Delete Eraser">
+                <button class="btn danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- READ (SHOW) template idea -->
+    <section class="card" aria-labelledby="show-heading">
+      <h2 id="show-heading">Show (single item)</h2>
+      <p class="muted">This is an example of how a server‑rendered “show” page might look.</p>
+      <dl>
+        <dt>Name</dt>
+        <dd>Notebook</dd>
+        <dt>Quantity</dt>
+        <dd>12</dd>
+        <dt>Description</dt>
+        <dd>Hardcover, dotted pages.</dd>
+      </dl>
+      <p>
+        <a class="btn" href="/items/1/edit">Edit on dedicated page</a>
+        <a class="btn" href="/items">Back to list</a>
+      </p>
+    </section>
+
+    <!-- ACCESSIBILITY NOTES (teacher’s section) -->
+    <section class="card" aria-labelledby="a11y-heading">
+      <h2 id="a11y-heading">Accessibility checklist used here</h2>
+      <ul>
+        <li>Semantic landmarks: <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>, roles where helpful.</li>
+        <li>Skip link to main content for keyboard users.</li>
+        <li>Form controls always have <code>&lt;label for&gt;</code> and helpful <code>aria-describedby</code>.</li>
+        <li>Visible focus indicators that meet WCAG 2.2 focus appearance guidance.</li>
+        <li>Tables have <code>&lt;caption&gt;</code>, scoped headers, and use links/buttons with clear names.</li>
+        <li>Live region (<code>aria-live="polite"</code>) for server feedback messages.</li>
+        <li>Controls reachable without a mouse; no hover‑only interactions.</li>
+        <li>Color contrast ≥ 4.5:1 for text; do not rely on color alone for meaning.</li>
+        <li>Use of <code>&lt;details&gt;/&lt;summary&gt;</code> for progressive disclosure without JS.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer role="contentinfo" class="stack">
+    <p class="muted">© 2025 No‑JS CRUD Demo. This page is intentionally JavaScript‑free to demonstrate progressive enhancement.</p>
+  </footer>
+</body>
+</html>

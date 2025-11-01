@@ -1,0 +1,198 @@
+<!-- HTML is a language of tags -->
+<!-- And a tag is composed of "<", an identifier and ">" -->
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Practice Page" />
+  <title>Practice Page</title>
+  <style>
+    .dog {
+      color: red;
+      border: 1px blue dotted;
+    }
+    .cat {
+      color: purple;
+      border: 1px black dashed;
+    }
+    .active {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+  <script>
+    console.log("Hello world");
+  </script>
+</head>
+
+<body>
+  <script>
+    console.log("I'm running at top of body");
+  </script>
+  <h5 class="cat">
+    F12 - You can access dev tools with SHIFT+CTRL+I - or Right click an element
+    and inspect
+  </h5>
+  <h1><span>My</span> Short Book</h1>
+  <h1>My Second Header</h1>
+  <hr />
+  <h2>Chapter 1</h2>
+  <p>This is the story of Chapter 1</p>
+  <h3 class="cat">Part 1</h3>
+  <p class="cat">
+    The quick brown fox jumps over the lazy dog. Lorem Ipsum is simply dummy
+    text of the printing and typesetting industry. Lorem Ipsum has been the
+    industry's standard dummy text ever since the 1500s, when an unknown printer
+    took a galley of type and scrambled it to make a type specimen book. It has
+    survived not only five centuries, but also the leap into electronic
+    typesetting, remaining essentially unchanged. It was popularised in the
+    1960s with the release of Letraset sheets containing Lorem Ipsum passages,
+    and more recently with desktop publishing software like Aldus PageMaker
+    including versions of Lorem Ipsum
+  </p>
+  <h3>Part 2</h3>
+  <p>
+    The quick brown fox jumps over the lazy dog. Lorem Ipsum is simply dummy
+    text of the printing and typesetting industry. Lorem Ipsum has been the
+    industry's standard dummy text ever since the 1500s, when an unknown printer
+    took a galley of type and scrambled it to make a type specimen book. It has
+    survived not only five centuries, but also the leap into electronic
+    typesetting, remaining essentially unchanged. It was popularised in the
+    1960s with the release of Letraset sheets containing Lorem Ipsum passages,
+    and more recently with desktop publishing software like Aldus PageMaker
+    including versions of Lorem Ipsum
+  </p>
+  <h3>Part 3</h3>
+  <p>
+    The quick brown fox jumps over the lazy dog. Lorem ipsum dolor, sit amet
+    consectetur adipisicing elit. Aperiam optio exercitationem, voluptatem nulla
+    non ullam quo repellat aut recusandae facere suscipit tempora esse
+    reiciendis eaque rem. Libero quis nam enim!
+  </p>
+  <p>This is an unordered list using &lt;ul&gt; tag</p>
+  <ul>
+    <li class="cat">Item 1</li>
+    <li>Item 2</li>
+    <li>Item 3</li>
+  </ul>
+
+  <p>This is an ordered list using &lt;ol&gt;</p>
+  <ol>
+    <li>Item 1</li>
+    <li>Item 2</li>
+    <li>Item 3</li>
+  </ol>
+
+  <p>
+    Paragraph 1 - The quick brown fox jumps over the lazy dog. Lorem Ipsum is
+    simply dummy text of the printing and typesetting industry. Lorem Ipsum has
+    been the industry's standard dummy text ever since the 1500s, when an
+    unknown printer took a galley of type and scrambled it to make a type
+    specimen book. It has survived not only five centuries, but also the leap
+    into electronic typesetting, remaining essentially unchanged. It was
+    popularised in the 1960s with the release of Letraset sheets containing
+    Lorem Ipsum passages, and more recently with desktop publishing software
+    like Aldus PageMaker including versions of Lorem Ipsum
+  </p>
+  <p>
+    Paragraph 2 - The quick brown fox jumps over the lazy dog. Lorem Ipsum is
+    simply dummy text of the printing and typesetting industry. Lorem Ipsum has
+    been the industry's standard dummy text ever since the 1500s, when an
+    unknown printer took a galley of type and scrambled it to make a type
+    specimen book. It has survived not only five centuries, but also the leap
+    into electronic typesetting, remaining essentially unchanged. It was
+    popularised in the 1960s with the release of Letraset sheets containing
+    Lorem Ipsum passages, and more recently with desktop publishing software
+    like Aldus PageMaker including versions of Lorem Ipsum
+  </p>
+  <p>
+    Paragraph 3 - The quick brown fox jumps over the lazy dog. Lorem Ipsum is
+    simply dummy text of the printing and typesetting industry. Lorem Ipsum has
+    been the industry's standard dummy text ever since the 1500s, when an
+    unknown printer took a galley of type and scrambled it to make a type
+    specimen book. It has survived not only five centuries, but also the leap
+    into electronic typesetting, remaining essentially unchanged. It was
+    popularised in the 1960s with the release of Letraset sheets containing
+    Lorem Ipsum passages, and more recently with desktop publishing software
+    like Aldus PageMaker including versions of Lorem Ipsum
+  </p>
+
+  <p>Here is an example of a nested list!</p>
+  <ol>
+    <li>Item 1</li>
+    <li>
+      Items:
+      <ul>
+        <li>Sub-Item 1</li>
+        <li>
+          Sub-Item 2
+          <ul>
+            <li>Sub-Item 1</li>
+            <li>Sub-Item 2</li>
+            <li>Sub-Item 3</li>
+          </ul>
+        </li>
+        <li>Sub-Item 3</li>
+      </ul>
+    </li>
+    <li>Item 3</li>
+  </ol>
+  <p>The End!</p>
+  <h2>Chapter 2</h2>
+  <p>This is the story of Chapter 2</p>
+
+  <p>This is the break tag &lt;BR&gt; It makes a "new line"</p>
+  World - do not use this anymore. It's deprecated, use CSS
+  <p>Hello<br />World</p>
+  <p>
+    Don't use &lt;BR&gt; tags.... you must have a really really good reason. Use
+    the other tags instead to make a newline.
+  </p>
+
+  <p>
+    This is the hr tag &lt;HR&gt; It makes a long horizontal line which acts as
+    a divider
+  </p>
+  <hr />
+
+  <h2>Displaying Data (GET). We're going to use Tables</h2>
+  <table border="1" title="Table Title">
+    <thead>
+      <tr>
+        <th>Picture</th>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Favorite Color</th>
+        <th>-</th>
+      </tr>
+    </thead>
+    <tbody id="data-table-body">        
+    </tbody>
+  </table>
+
+  <p>This is a A link... which is a link to another site</p>
+  <a href="https://www.google.com" target="_blank"
+    >This is a link with target _blank</a
+  >
+  <a href="https://www.google.com">This is a link without it</a>
+
+  <div>
+    <div class="dog">Hello dog 1</div>
+  </div>
+
+  <div class="dog">Hello world dog 2</div>
+
+  <button id="alert-button">Click me for an alert.</button>
+  <button id="get-persons-button">Get Persons</button>
+
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+  <br />
+
+  <script src="practice.js"></script>
+</body>

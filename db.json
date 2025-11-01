@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "1",
+      "name": "Notebook",
+      "quantity": 12,
+      "description": "Hardcover, dotted pages."
+    },
+    {
+      "id": "2",
+      "name": "Pencil",
+      "quantity": 100,
+      "description": "HB #2 graphite."
+    },
+    {
+      "id": "3",
+      "name": "Eraser",
+      "quantity": 50,
+      "description": "Vinyl block erasers."
+    }
+  ]
+}

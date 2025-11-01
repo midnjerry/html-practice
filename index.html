@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Simple CRUD (JS + json-server)</title>
+</head>
+<body>
+  <h1>Simple CRUD</h1>
+
+  <!-- CREATE -->
+  <h2>Create</h2>
+  <form id="create-form">
+    <input id="create-name" name="name" placeholder="Name" required>
+    <input id="create-quantity" name="quantity" type="number" placeholder="Quantity" required>
+    <textarea id="create-description" name="description" placeholder="Description"></textarea>
+    <button type="submit">Create</button>
+  </form>
+
+  <!-- UPDATE -->
+  <h2>Update</h2>
+  <form id="update-form">
+    <input type="hidden" id="update-id" name="id">
+    <input id="update-name" name="name" placeholder="Name" required>
+    <input id="update-quantity" name="quantity" type="number" placeholder="Quantity" required>
+    <textarea id="update-description" name="description" placeholder="Description"></textarea>
+    <button type="submit">Update</button>
+    <button type="button" id="update-reset">Reset</button>
+  </form>
+
+  <!-- READ (LIST) -->
+  <h2>Read (List)</h2>
+  <table border="1">
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Qty</th><th>Description</th><th>Actions</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <!-- Configure API base if needed (defaults to http://localhost:3000) -->
+  <script>window.CRUD_BASE = 'http://localhost:3000';</script>
+  <script src="crud.js"></script>
+</body>
+</html>
